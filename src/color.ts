@@ -55,7 +55,6 @@ function oklchToLinear(L: number, C: number, H: number): Rgb {
   return oklabToLinear([L, C * Math.cos(rad), C * Math.sin(rad)]);
 }
 
-/** OKLCH to sRGB hex. Out-of-gamut colors keep L and H and lose chroma until they fit (40-step bisection). */
 export function oklchToHex(L: number, C: number, H: number): { chroma: number; hex: string } {
   const exact = oklchToLinear(L, C, H);
   if (inGamut(exact)) return { chroma: C, hex: rgbToHex(exact.map(linearToSrgb) as Rgb) };
@@ -75,13 +74,11 @@ export function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** WCAG 2.x contrast ratio. Alpha is ignored: only opaque colors are checked. */
 export function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Machado, Oliveira and Fernandes (2009), severity 1.0, applied in linear sRGB. */
 export const CVD = {
   deuteranopia: [
     [0.367_322, 0.860_646, -0.227_968],

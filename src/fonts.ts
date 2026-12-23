@@ -1,6 +1,5 @@
 import { brotliDecompressSync } from 'node:zlib';
 
-// WOFF2 known-table tags, by index (W3C WOFF2 §5.1).
 const KNOWN_TAGS = [
   'cmap',
   'head',
@@ -83,7 +82,6 @@ function readBase128(buf: Buffer, at: number): [number, number] {
   throw new Error('Invalid WOFF2 UIntBase128');
 }
 
-/** Returns the raw bytes of one table from a WOFF2 file, or undefined when the font has no such table. */
 export function woff2Table(file: Buffer, wanted: string): Buffer | undefined {
   if (file.toString('latin1', 0, 4) !== 'wOF2') throw new Error('Not a WOFF2 file');
   if (file.toString('latin1', 4, 8) === 'ttcf') throw new Error('WOFF2 font collections are not supported');
@@ -116,7 +114,6 @@ export function woff2Table(file: Buffer, wanted: string): Buffer | undefined {
   return undefined;
 }
 
-/** OpenType feature tags listed in a font's GSUB table. */
 export function gsubFeatures(file: Buffer): Set<string> {
   const gsub = woff2Table(file, 'GSUB');
   if (!gsub) return new Set();
@@ -129,7 +126,6 @@ export function gsubFeatures(file: Buffer): Set<string> {
 
 export const AMOUNT_FEATURES = ['tnum', 'zero'];
 
-/** Feature tags a font must carry but doesn't. */
 export const missingFeatures = (file: Buffer, required: string[] = AMOUNT_FEATURES): string[] => {
   const present = gsubFeatures(file);
   return required.filter(tag => !present.has(tag));

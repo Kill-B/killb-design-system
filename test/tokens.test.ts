@@ -15,7 +15,6 @@ const approved = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/approved.json
 const { dist, status } = build();
 const css = readFileSync(join(dist, 'tokens.css'), 'utf8');
 
-/** Reads a value from parsed JSON by a dotted path. */
 const at = (value: unknown, path: string): unknown =>
   path.split('.').reduce<unknown>((node, key) => (node as Record<string, unknown> | undefined)?.[key], value);
 

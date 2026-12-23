@@ -66,7 +66,6 @@ function stepProblems(name: string, step: Step): string[] {
   return out;
 }
 
-/** Checks the source and returns every problem at once, each naming the token. */
 export function validate(source: Source): string[] {
   const problems: string[] = [];
   for (const [scale, steps] of Object.entries(source.palette ?? {})) {
