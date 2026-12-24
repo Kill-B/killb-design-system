@@ -1,5 +1,3 @@
-// Builds dist/ from tokens/source.json. Fails, writing nothing, when the source is invalid or a check fails.
-// Usage: node scripts/build.ts [--source tokens/source.json] [--out dist]
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve as resolvePath } from 'node:path';
 import { parseArgs } from 'node:util';

@@ -1,5 +1,3 @@
-// Fails when a public name of the latest published version is gone and no commit declares BREAKING CHANGE.
-// Usage (after npm run build): node scripts/check-breaking.ts [--base origin/main]
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

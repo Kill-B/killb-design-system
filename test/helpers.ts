@@ -13,7 +13,6 @@ export const resolved = (): ReturnType<typeof resolve> => resolve(loadSource());
 
 export const tempDir = (prefix: string): string => mkdtempSync(join(tmpdir(), prefix));
 
-/** Runs scripts/build.ts on a source object into a fresh directory; returns the result and the dist path. */
 export function build(source: Source = loadSource()): { dist: string; status: number | null; stderr: string } {
   const dir = tempDir('kb-build-');
   const sourcePath = join(dir, 'source.json');

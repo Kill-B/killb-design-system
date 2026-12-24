@@ -17,7 +17,6 @@ const CHART_GROUNDS: Record<Theme, string[]> = {
   light: ['#FFFFFF', 'neutral.50'],
 };
 
-/** Roles never checked: disabled text is exempt in WCAG, subtle borders are decorative. */
 export const EXEMPT_ROLES = ['text.disabled', 'border.subtle'];
 
 export interface Pair {
@@ -27,7 +26,6 @@ export interface Pair {
   theme: Theme;
 }
 
-/** The checked pairs listed in the Spec's Contract: 44 role pairs and 10 chart pairs per theme. */
 export function checkedPairs(): Pair[] {
   const pairs: Pair[] = [];
   for (const theme of THEMES) {
@@ -93,7 +91,6 @@ export interface Separation {
   vision: Vision;
 }
 
-/** The closest pair of categorical series for each theme and vision. */
 export function separations(resolved: Resolved): Separation[] {
   const out: Separation[] = [];
   for (const theme of THEMES) {
@@ -115,7 +112,6 @@ export function separations(resolved: Resolved): Separation[] {
 export const describeSeparation = (s: Separation): string =>
   `${s.theme}: viz-${s.a} and viz-${s.b} are ${s.distance.toFixed(3)} apart under ${s.vision}, needs ${CVD_FLOOR}`;
 
-/** Every failure, as one readable line each. Empty means the tokens pass. */
 export function failures(resolved: Resolved): string[] {
   return [
     ...contrastReport(resolved)

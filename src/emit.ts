@@ -147,7 +147,6 @@ export function tokensCss(r: Resolved): string {
   ].join('\n');
 }
 
-/** MUI shadows: elevation 1 to 4 sit on indexes 1, 4, 8 and 16; the indexes between repeat the level below. */
 const MUI_LEVEL_STARTS = [0, 1, 4, 8, 16];
 
 function muiOptions(r: Resolved, theme: Theme): object {

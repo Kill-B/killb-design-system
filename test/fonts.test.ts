@@ -8,7 +8,6 @@ import { brotliCompressSync } from 'node:zlib';
 import { missingFeatures } from '../src/fonts.ts';
 import { ROOT, tempDir } from './helpers.ts';
 
-/** A minimal WOFF2 with one GSUB table whose FeatureList holds the given tags. */
 function fakeWoff2(tags: string[]): Buffer {
   const gsub = Buffer.alloc(10 + tags.length * 6);
   gsub.writeUInt16BE(1, 0);

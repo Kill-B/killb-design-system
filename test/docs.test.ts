@@ -10,13 +10,8 @@ import { ROOT } from './helpers.ts';
 const headings = (file: string): string[] =>
   [...readFileSync(join(ROOT, 'docs', file), 'utf8').matchAll(/^#{1,3} (.+)$/gm)].map(m => m[1]!.toLowerCase());
 
-/** Patterns a public file must never contain: issue ids, other repos of the organization, private links. */
 const PATTERNS = [/\b[A-Z]{2,5}-\d{1,5}\b/, /Kill-B\/(?!killb-design-system\b|dev\b)[\w-]+/, /claude\.ai/];
 
-/**
- * Internal tool and repository names, kept as truncated SHA-256 hashes so this public file doesn't list them.
- * Each lowercase word of a file is hashed and looked up here.
- */
 const DENIED_WORD_HASHES = new Set([
   '43987e8071340643',
   '877c3aec832cd410',

@@ -1,5 +1,3 @@
-// Fails when an Inter file lacks the OpenType features amounts rely on (tabular figures, slashed zero).
-// Usage: node scripts/check-fonts.ts <fonts dir>
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

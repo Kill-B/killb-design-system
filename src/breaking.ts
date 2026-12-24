@@ -1,4 +1,3 @@
-/** The public names of a build: token paths, CSS custom properties and package exports. */
 export interface PublicNames {
   cssProperties: string[];
   exports: string[];
@@ -38,10 +37,6 @@ export interface BreakingResult {
 
 export const hasBreakingFooter = (messages: string[]): boolean => messages.some(m => /^BREAKING[ -]CHANGE:/m.test(m));
 
-/**
- * Compares the current names with the latest published version.
- * No published version: skipped. Registry unreachable (fetchPublished throws): fails closed.
- */
 export async function checkBreaking(
   current: PublicNames,
   fetchPublished: () => Promise<Published>,
